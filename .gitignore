@@ -8,3 +8,7 @@ frontend/.next/
 frontend/next-env.d.ts
 *.tsbuildinfo
 .DS_Store
+
+
+# Locally collected telemetry (may contain sensitive evidence)
+sandbox-capture*.json

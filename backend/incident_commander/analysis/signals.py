@@ -20,6 +20,7 @@ THRESHOLDS: dict[str, tuple[float, float, str]] = {
     "container.cpu_pct": (0.0, 22, "up"),
     "container.memory_mb": (0.12, 60, "both"),
     "worker.throughput_per_min": (0.45, 5, "both"),
+    "db.available": (0.0, 0.5, "down"),
     "db.pool_utilization": (0.0, 0.2, "up"),
     "db.active_connections": (0.4, 15, "up"),
     "db.query_latency_p95_ms": (1.0, 15, "up"),
@@ -222,3 +223,4 @@ def code_risks(diff: str) -> list[tuple[str, str]]:
     if "lock_order" in keys:
         found = [f for f in found if f[0] != "query_change"]
     return found
+

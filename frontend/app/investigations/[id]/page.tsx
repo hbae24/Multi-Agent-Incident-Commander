@@ -89,6 +89,7 @@ export default function InvestigationPage() {
           <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
             <Badge tone={statusTone(m.status)}>{running && <Loader2 className="size-3 animate-spin" />}{STATUS_LABEL[m.status] ?? m.status}</Badge>
             <Badge>{ARCH_LABEL[m.architecture]}</Badge>
+            <Badge tone={snap.source === "capture" ? "signal" : "neutral"}>{snap.source === "capture" ? "Captured telemetry" : "Simulated scenario"}</Badge>
             <Badge>{m.reasoner === "llm" ? "LLM reasoner" : "Heuristic reasoner"}</Badge>
             {snap.incident && <span className="text-muted">Reported {hm(snap.incident.reported_at)} UTC · {snap.incident.severity}</span>}
             {running && <span className="text-xs text-muted">{inv.connected ? "Live" : "Reconnecting…"}</span>}
@@ -176,3 +177,4 @@ export default function InvestigationPage() {
     </>
   );
 }
+

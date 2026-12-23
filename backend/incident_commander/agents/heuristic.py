@@ -121,7 +121,7 @@ def run_telemetry(ctx: ToolContext, plan: InvestigationPlan) -> SpecialistReport
     if _kind(entry) == "service":
         ctx.call("get_traces", {"service": entry})
     others = [s for s in plan.focus_services if s != entry and _kind(s) in ("service", "worker")]
-    if "web-gateway" not in others and entry != "web-gateway":
+    if "web-gateway" in ctx.providers.telemetry.topology().services and "web-gateway" not in others and entry != "web-gateway":
         others.append("web-gateway")
     for s in others:
         if ctx.remaining <= 0:
@@ -198,7 +198,7 @@ def run_generalist(ctx: ToolContext, plan: InvestigationPlan) -> SpecialistRepor
             ctx.call("get_queue_status", {"queue": s})
     if _kind(entry) in ("service", "worker") and ctx.remaining > 0:
         ctx.call("inspect_container_metrics", {"service": entry})
-    for s in [s for s in focus if s != entry and _kind(s) in ("service", "worker")] + ["web-gateway"]:
+    for s in [s for s in focus if s != entry and _kind(s) in ("service", "worker")] + (["web-gateway"] if "web-gateway" in ctx.providers.telemetry.topology().services else []):
         if ctx.remaining <= 0:
             break
         ctx.call("query_metrics", {"service": s, "metrics": _metrics_for(s)})
@@ -212,3 +212,13 @@ def run_followups(ctxs: dict[str, ToolContext], requests: list[dict]) -> list[st
         if ctx and ctx.call(r["tool"], r["args"]) is not None:
             done.append(f"{r['agent']}.{r['tool']}({r['args']})")
     return done
+
+
+
+def plan_capture(incident, capture):
+    """Use the captured window and registered sandbox topology, not synthetic defaults."""
+    focus = ["checkout-service", "orders-db"]
+    return InvestigationPlan(summary="Investigate recorded checkout and database telemetry; unavailable sources are reported as missing.",
+                             entry_service=focus[0], focus_services=focus, window_start=capture.window_start,
+                             window_end=capture.reported_at,
+                             tasks=[SpecialistTask(agent=a, question=q, focus_services=focus) for a, q in QUESTIONS.items()])

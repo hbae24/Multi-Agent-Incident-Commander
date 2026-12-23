@@ -11,7 +11,9 @@ from typing import Any, Literal
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse, StreamingResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator, field_validator
+
+from ..providers.capture import TelemetryCapture
 
 from ..config import AppConfig, load_dotenv
 from ..domain.models import Architecture
@@ -27,10 +29,31 @@ TERMINAL = {"completed", "failed", "awaiting_approval"}
 
 
 class StartRequest(BaseModel):
-    scenario_id: str
+    scenario_id: str | None = None
+    environment_id: str | None = None
     architecture: Architecture = Architecture.MULTI_AGENT_CRITIC
     description: str | None = Field(None, max_length=2000)
     title: str | None = Field(None, max_length=200)
+
+
+    @model_validator(mode="after")
+    def one_source(self):
+        if bool(self.scenario_id) == bool(self.environment_id):
+            raise ValueError("select exactly one scenario or environment")
+        if self.environment_id and not (self.description or "").strip():
+            raise ValueError("describe the observed incident")
+        return self
+
+
+class EnvironmentRequest(BaseModel):
+    name: str = Field(min_length=1, max_length=100)
+
+    @field_validator("name")
+    @classmethod
+    def nonblank(cls, value):
+        if not value.strip():
+            raise ValueError("name must not be blank")
+        return value.strip()
 
 
 class Decision(BaseModel):
@@ -104,9 +127,49 @@ def create_app(config: AppConfig | None = None, manager: InvestigationManager | 
     def taxonomy():
         return [{"category": c.value, "label": HUMAN_LABEL[c]} for c in RootCauseCategory]
 
+    # ------------------------------------------------------------------ captured environments
+    @app.get("/api/environments")
+    def environments():
+        return store.list_environments()
+
+    @app.post("/api/environments", status_code=201)
+    def create_environment(req: EnvironmentRequest):
+        env_id = f"env-{uuid.uuid4().hex}"
+        store.create_environment(env_id, req.name)
+        return store.get_environment(env_id)
+
+    @app.patch("/api/environments/{env_id}")
+    def rename_environment(env_id: str, req: EnvironmentRequest):
+        if not store.rename_environment(env_id, req.name):
+            raise HTTPException(404, "environment not found")
+        return store.get_environment(env_id)
+
+    @app.delete("/api/environments/{env_id}", status_code=204)
+    def delete_environment(env_id: str):
+        if not store.delete_environment(env_id):
+            raise HTTPException(404, "environment not found")
+
+    @app.post("/api/environments/{env_id}/capture", status_code=201)
+    def upload_capture(env_id: str, capture: TelemetryCapture):
+        data = capture.model_dump_json()
+        if len(data.encode()) > 4_000_000:
+            raise HTTPException(413, "capture exceeds 4 MB")
+        if not store.save_capture(env_id, f"capture-{uuid.uuid4().hex}", data):
+            raise HTTPException(404, "environment not found")
+        return store.get_environment(env_id)
+
     # ------------------------------------------------------------------ investigations
     @app.post("/api/investigations", status_code=201)
     def start(req: StartRequest):
+        if req.environment_id:
+            env = store.get_environment(req.environment_id)
+            if not env:
+                raise HTTPException(404, "environment not found")
+            try:
+                inv_id = mgr.start_capture(env, req.architecture.value, req.description.strip(), req.title)
+            except ValueError as exc:
+                raise HTTPException(409, str(exc))
+            return {"id": inv_id}
         try:
             get_scenario(req.scenario_id)
         except KeyError:
@@ -132,7 +195,8 @@ def create_app(config: AppConfig | None = None, manager: InvestigationManager | 
         out: dict[str, Any] = {"meta": meta, **values, "graph": shapes[meta["architecture"]], "node_status": status,
                                "pending_approval": interrupts[0] if interrupts and meta["status"] == "awaiting_approval" else None,
                                "last_event_seq": events[-1]["seq"] if events else 0}
-        if values.get("root_cause"):
+        out["source"] = "capture" if meta["scenario_id"].startswith("capture-") else "simulated"
+        if values.get("root_cause") and out["source"] == "simulated":
             gt = get_scenario(meta["scenario_id"]).ground_truth
             out["answer_key"] = {"category": gt.category.value, "label": HUMAN_LABEL[gt.category], "affected_services": gt.affected_services,
                                  "also_accept": [c.value for c in gt.also_accept], "explanation": gt.explanation, "distractors": gt.distractors}
@@ -230,3 +294,4 @@ def create_app(config: AppConfig | None = None, manager: InvestigationManager | 
         return r
 
     return app
+

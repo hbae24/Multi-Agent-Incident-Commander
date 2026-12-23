@@ -16,6 +16,8 @@ def render_report(incident: Incident, rc: RootCause, hyps: list[Hypothesis], evi
          f"**{HUMAN_LABEL[rc.category]}** — {rc.root_cause}", "",
          f"- Confidence: **{rc.confidence:.0%}**",
          f"- Affected component: `{rc.affected_service}`"]
+    if incident.scenario_id.startswith("capture-"):
+        L[3:3] = [f"Evidence source: captured telemetry (capture `{incident.scenario_id}`). No benchmark answer key. Remediation is simulated.", ""]
     if rc.symptom_onset:
         L.append(f"- User-facing symptom began: {rc.symptom_onset:%H:%M} UTC")
     if rc.causal_chain:
@@ -48,3 +50,4 @@ def render_report(incident: Incident, rc: RootCause, hyps: list[Hypothesis], evi
           f"- Tool calls: {stats.get('tool_calls', 0)} · Evidence items: {stats.get('evidence', 0)} · Model calls: {stats.get('model_calls', 0)}",
           f"- Hypotheses considered: {len(hyps)}", ""]
     return "\n".join(L)
+

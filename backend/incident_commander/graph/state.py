@@ -18,6 +18,7 @@ from typing import Annotated, Any, TypedDict
 from ..llm.client import ChatClient
 from ..providers.base import Providers
 from ..scenarios.builder import Scenario
+from ..providers.capture import TelemetryCapture
 from ..tools.runtime import FaultState, IdAllocator
 
 
@@ -67,7 +68,7 @@ class Settings:
 @dataclass
 class InvestigationContext:
     investigation_id: str
-    scenario: Scenario
+    scenario: Scenario | TelemetryCapture
     providers: Providers
     settings: Settings
     sink: EventSink
@@ -77,3 +78,4 @@ class InvestigationContext:
 
     def emit(self, kind: str, payload: dict[str, Any]) -> None:
         self.sink.emit(self.investigation_id, kind, payload)
+

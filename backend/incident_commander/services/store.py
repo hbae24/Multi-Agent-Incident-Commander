@@ -23,6 +23,13 @@ CREATE TABLE IF NOT EXISTS events (
   seq INTEGER PRIMARY KEY AUTOINCREMENT, investigation_id TEXT NOT NULL, ts TEXT NOT NULL, kind TEXT NOT NULL, payload TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS events_inv ON events(investigation_id, seq);
+CREATE TABLE IF NOT EXISTS environments (
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+  capture_id TEXT
+);
+CREATE TABLE IF NOT EXISTS telemetry_captures (
+  id TEXT PRIMARY KEY, environment_id TEXT NOT NULL, data TEXT NOT NULL, uploaded_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS eval_runs (
   id TEXT PRIMARY KEY, created_at TEXT NOT NULL, status TEXT NOT NULL, config TEXT NOT NULL,
   progress REAL NOT NULL DEFAULT 0, results TEXT, error TEXT
@@ -78,6 +85,60 @@ class Store:
             c.execute("DELETE FROM events WHERE investigation_id=?", (inv_id,))
             c.execute("DELETE FROM investigations WHERE id=?", (inv_id,))
 
+    # ---------------------------------------------------------------- imported environments
+    def create_environment(self, env_id: str, name: str) -> None:
+        ts = now()
+        with self._lock, self._conn() as c:
+            c.execute("INSERT INTO environments (id,name,created_at,updated_at) VALUES (?,?,?,?)",
+                      (env_id, name, ts, ts))
+
+    def list_environments(self) -> list[dict]:
+        with self._conn() as c:
+            rows = c.execute("SELECT * FROM environments ORDER BY created_at DESC").fetchall()
+            return [self._environment_summary(c, dict(r)) for r in rows]
+
+    def get_environment(self, env_id: str) -> dict | None:
+        with self._conn() as c:
+            r = c.execute("SELECT * FROM environments WHERE id=?", (env_id,)).fetchone()
+            return self._environment_summary(c, dict(r)) if r else None
+
+    def _environment_summary(self, c, row: dict) -> dict:
+        capture = c.execute("SELECT data,uploaded_at FROM telemetry_captures WHERE id=?",
+                            (row["capture_id"],)).fetchone()
+        if capture:
+            data = json.loads(capture["data"])
+            row["capture"] = {"uploaded_at": capture["uploaded_at"], "window_start": data["window_start"],
+                              "reported_at": data["reported_at"], "metric_count": len(data["metrics"]),
+                              "log_count": len(data["logs"])}
+        else:
+            row["capture"] = None
+        return row
+
+    def rename_environment(self, env_id: str, name: str) -> bool:
+        with self._lock, self._conn() as c:
+            return bool(c.execute("UPDATE environments SET name=?,updated_at=? WHERE id=?",
+                                  (name, now(), env_id)).rowcount)
+
+    def delete_environment(self, env_id: str) -> bool:
+        # Keep immutable captures: existing investigations must still resume after deletion.
+        with self._lock, self._conn() as c:
+            return bool(c.execute("DELETE FROM environments WHERE id=?", (env_id,)).rowcount)
+
+    def save_capture(self, env_id: str, capture_id: str, data: str) -> bool:
+        ts = now()
+        with self._lock, self._conn() as c:
+            if not c.execute("SELECT id FROM environments WHERE id=?", (env_id,)).fetchone():
+                return False
+            c.execute("INSERT INTO telemetry_captures (id,environment_id,data,uploaded_at) VALUES (?,?,?,?)",
+                      (capture_id, env_id, data, ts))
+            c.execute("UPDATE environments SET capture_id=?,updated_at=? WHERE id=?", (capture_id, ts, env_id))
+            return True
+
+    def get_capture(self, capture_id: str) -> str | None:
+        with self._conn() as c:
+            r = c.execute("SELECT data FROM telemetry_captures WHERE id=?", (capture_id,)).fetchone()
+            return r["data"] if r else None
+
     # ---------------------------------------------------------------- events
     def add_event(self, inv_id: str, kind: str, payload: dict) -> int:
         with self._lock, self._conn() as c:
@@ -115,3 +176,4 @@ class Store:
         with self._conn() as c:
             rows = c.execute("SELECT id, created_at, status, config, progress, error FROM eval_runs ORDER BY created_at DESC").fetchall()
         return [{**dict(r), "config": json.loads(r["config"])} for r in rows]
+

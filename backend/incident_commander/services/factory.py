@@ -25,3 +25,11 @@ def make_context(inv_id: str, scenario: Scenario, settings: Settings, sink: Even
 
 def window_minutes(scenario: Scenario) -> int:
     return int((scenario.reported_at - scenario.window_start) / timedelta(minutes=1))
+
+
+
+def make_capture_context(inv_id, capture, settings, sink=None, client=None):
+    from ..providers.capture import captured_providers
+    return InvestigationContext(investigation_id=inv_id, scenario=capture, providers=captured_providers(capture),
+                                settings=settings, sink=sink or EventSink(), faults=FaultState({}),
+                                ids=IdAllocator(), client=client)

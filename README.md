@@ -354,3 +354,63 @@ Test highlights: least-privilege denial, budget exhaustion, transient retry vs p
 - MCP-backed providers (GitHub, Datadog/Grafana, Postgres) behind the existing Protocols.
 - Real PR creation via the GitHub API after approval; Kubernetes read-only provider.
 - Procedurally generated scenarios to fight overfitting the benchmark; multi-fault incidents.
+
+
+## Environments: investigate real captured telemetry
+
+The Environments page adds a separate, read-only **captured telemetry** path without modifying
+the 17 built-in simulated scenarios or the evaluation answer keys. Captures are registered
+in the same SQLite store as investigation metadata. Each run pins an immutable capture ID,
+so replacing a capture or removing an environment does not change historical evidence or
+break approval/resume. Captures have no ground-truth answer key. The application remains a
+local development app: no production authentication, continuous ingestion, retention policy,
+or real remediation is implemented. Do not upload secrets or private customer data.
+
+### Isolated PostgreSQL lab (optional)
+
+Keep your Incident Commander backend and frontend running. Install Docker Desktop or Docker
+with the Compose plugin if not already available. From the repo root:
+
+```bash
+docker compose -f sandbox/compose.yml up -d --build
+curl http://127.0.0.1:8081/checkout
+python3 sandbox/capture.py
+```
+
+The lab API performs a real PostgreSQL `SELECT 1` for each request. The collector records
+individual HTTP status observations and DB reachability results. Wait for "Baseline collected"
+(20 samples, normally ~40 seconds) and then, **only in this isolated lab**, run in another terminal:
+
+```bash
+docker compose -f sandbox/compose.yml stop postgres
+```
+
+Keep the checkout service running while the capture finishes. You should see HTTP 503 responses.
+Then start PostgreSQL again:
+
+```bash
+docker compose -f sandbox/compose.yml start postgres
+```
+
+Open **Environments → Add environment → Upload capture** and select `sandbox-capture.json`.
+Choose **Investigate**, describe the symptom without revealing the injected cause, and run
+the existing architecture. The investigation will analyze actual probe measurements;
+the missing code/deployment/trace sources are reported as unavailable, not assumed healthy.
+The collector records status observations (one request per sample), not a production traffic
+error-rate aggregate. The DB probe only establishes reachability from checkout; it cannot
+distinguish an offline server from all possible network or authentication faults.
+
+You can POST the same JSON directly to the environment's displayed collector endpoint.
+Schema: timezone-aware `window_start` and `reported_at`, `metrics` (each series has service,
+name, unit, points with ts/value), `logs` (ts/service/level/message), optional `traces` and
+`infra_events`. At least 18 strictly ordered samples per metric are required. The initial adapter
+supports `checkout-service` → `orders-db` and requires `http.error_rate` and `db.available`.
+The first 15 samples form the baseline; collect them while healthy. Captures must fit within
+24 hours and 4 MB. Other metrics may be included, but unsupported signals may not be interpreted.
+
+All remediation actions remain simulated even for captured data. No remote credentials or
+arbitrary URL connections are accepted. When done with the lab:
+
+```bash
+docker compose -f sandbox/compose.yml down
+```
