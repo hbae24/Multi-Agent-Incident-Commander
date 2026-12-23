@@ -1,2 +1,2 @@
 # Multi-Agent-Incident-Commander
-A demo multi-agent system that investigates simulated production incidents and produces an evidence-backed root cause analysis.
+A demo multi-agent system that investigates simulated production incidents and produces an evidence-backed root cause analysis. The system is implemented using Langgraph: a planner sends three specialist agents (code, telemetry and infrastructure) to investigate in parallel, each restricted to its own set of tools for querying logs, metrics, traces, deployments and infrastructure. A critic agent then tests their hypotheses against the timeline to separate root causes from downstream symptoms. 
