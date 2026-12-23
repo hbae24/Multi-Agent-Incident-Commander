@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@xyflow/react/dist/style.css";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-paper: #eef2f5;
+  --color-panel: #ffffff;
+  --color-sunk: #f6f8fa;
+  --color-ink: #14243a;
+  --color-ink-2: #34465e;
+  --color-muted: #5e7088;
+  --color-rule: #d3dce5;
+  --color-rule-strong: #b4c2d0;
+  --color-signal: #2f6feb;
+  --color-signal-soft: #e3ecfd;
+  --color-run: #c98a12;
+  --color-run-soft: #fbf1dc;
+  --color-done: #178a72;
+  --color-done-soft: #dcf2ec;
+  --color-fail: #c8443b;
+  --color-fail-soft: #f9e3e1;
+  --color-symptom: #7a5bc7;
+  --color-symptom-soft: #ece6f8;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(201 138 18 / 0.45); }
+  100% { box-shadow: 0 0 0 10px rgb(201 138 18 / 0); }
+}
+.node-running { animation: pulse-ring 1.4s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .node-running { animation: none; }
+  * { transition: none !important; }
+}
+
+.react-flow__attribution { display: none; }
+.react-flow__handle { opacity: 0; }
+
+.prose-report h1 { font-size: 1.35rem; font-weight: 600; margin: 0 0 .5rem; }
+.prose-report h2 { font-size: 1.02rem; font-weight: 600; margin: 1.4rem 0 .5rem; }
+.prose-report p, .prose-report li { max-width: 78ch; }
+.prose-report ul, .prose-report ol { padding-left: 1.3rem; margin: .3rem 0; }
+.prose-report ul { list-style: disc; }
+.prose-report ol { list-style: decimal; }
+.prose-report li { margin: .2rem 0; }
+.prose-report code { font-family: var(--font-mono); font-size: .85em; background: var(--color-sunk); padding: 0 .25rem; border-radius: 3px; }
+.prose-report blockquote { border-left: 3px solid var(--color-rule-strong); padding-left: .8rem; color: var(--color-ink-2); }

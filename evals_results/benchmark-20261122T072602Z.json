@@ -1,0 +1,2252 @@
+{
+  "reasoner": "heuristic",
+  "architectures": [
+    "single_agent",
+    "multi_agent",
+    "multi_agent_critic"
+  ],
+  "scenarios": [
+    "redis-deploy-distractor",
+    "checkout-memory-leak",
+    "orders-history-slow-sql",
+    "payments-third-party",
+    "payments-bad-env",
+    "checkout-db-pool",
+    "shipping-rate-limit",
+    "catalog-cache-stampede",
+    "inventory-retry-storm",
+    "orders-deadlock",
+    "gateway-traffic-spike",
+    "payments-dns",
+    "search-replica-lag",
+    "worker-queue-backlog",
+    "inventory-oomkilled",
+    "checkout-bad-deploy",
+    "false-alarm-probe"
+  ],
+  "repeats": 1,
+  "summary": {
+    "single_agent": {
+      "runs": 17,
+      "root_cause_accuracy": 0.8824,
+      "top3_accuracy": 0.9412,
+      "affected_service_accuracy": 0.8824,
+      "false_positive_rate": 0.0588,
+      "avg_duration_ms": 30.7647,
+      "avg_tool_calls": 15.8235,
+      "avg_model_calls": 0,
+      "avg_input_tokens": 0,
+      "avg_output_tokens": 0,
+      "avg_cost_usd": null,
+      "evidence_key_signal_recall": 0.8125,
+      "evidence_citations_valid": 1.0,
+      "avg_confidence": 0.87,
+      "calibration": {
+        "brier": 0.0998,
+        "ece": 0.0952,
+        "bins": [
+          {
+            "range": [
+              0.0,
+              0.2
+            ],
+            "n": 0,
+            "confidence": null,
+            "accuracy": null
+          },
+          {
+            "range": [
+              0.2,
+              0.4
+            ],
+            "n": 1,
+            "confidence": 0.386,
+            "accuracy": 1.0
+          },
+          {
+            "range": [
+              0.4,
+              0.6
+            ],
+            "n": 1,
+            "confidence": 0.526,
+            "accuracy": 0.0
+          },
+          {
+            "range": [
+              0.6,
+              0.8
+            ],
+            "n": 1,
+            "confidence": 0.7,
+            "accuracy": 1.0
+          },
+          {
+            "range": [
+              0.8,
+              1.0
+            ],
+            "n": 14,
+            "confidence": 0.941,
+            "accuracy": 0.929
+          }
+        ]
+      },
+      "accuracy_by_category": {
+        "bad_config": 0.0,
+        "bad_deployment": 1.0,
+        "cache_stampede": 1.0,
+        "db_deadlock": 1.0,
+        "db_pool_exhaustion": 1.0,
+        "dns_failure": 1.0,
+        "memory_leak": 1.0,
+        "no_fault_found": 1.0,
+        "oom_killed": 1.0,
+        "queue_backlog": 1.0,
+        "rate_limiting": 1.0,
+        "redis_degradation": 0.0,
+        "replica_lag": 1.0,
+        "retry_storm": 1.0,
+        "slow_query": 1.0,
+        "third_party_degradation": 1.0,
+        "traffic_spike": 1.0
+      }
+    },
+    "multi_agent": {
+      "runs": 17,
+      "root_cause_accuracy": 0.8824,
+      "top3_accuracy": 1,
+      "affected_service_accuracy": 0.9412,
+      "false_positive_rate": 0.1176,
+      "avg_duration_ms": 38.3529,
+      "avg_tool_calls": 24.4118,
+      "avg_model_calls": 0,
+      "avg_input_tokens": 0,
+      "avg_output_tokens": 0,
+      "avg_cost_usd": null,
+      "evidence_key_signal_recall": 0.8125,
+      "evidence_citations_valid": 1.0,
+      "avg_confidence": 0.8801,
+      "calibration": {
+        "brier": 0.1139,
+        "ece": 0.0704,
+        "bins": [
+          {
+            "range": [
+              0.0,
+              0.2
+            ],
+            "n": 0,
+            "confidence": null,
+            "accuracy": null
+          },
+          {
+            "range": [
+              0.2,
+              0.4
+            ],
+            "n": 1,
+            "confidence": 0.383,
+            "accuracy": 1.0
+          },
+          {
+            "range": [
+              0.4,
+              0.6
+            ],
+            "n": 0,
+            "confidence": null,
+            "accuracy": null
+          },
+          {
+            "range": [
+              0.6,
+              0.8
+            ],
+            "n": 2,
+            "confidence": 0.706,
+            "accuracy": 0.5
+          },
+          {
+            "range": [
+              0.8,
+              1.0
+            ],
+            "n": 14,
+            "confidence": 0.94,
+            "accuracy": 0.929
+          }
+        ]
+      },
+      "accuracy_by_category": {
+        "bad_config": 1.0,
+        "bad_deployment": 1.0,
+        "cache_stampede": 1.0,
+        "db_deadlock": 1.0,
+        "db_pool_exhaustion": 1.0,
+        "dns_failure": 1.0,
+        "memory_leak": 1.0,
+        "no_fault_found": 1.0,
+        "oom_killed": 1.0,
+        "queue_backlog": 1.0,
+        "rate_limiting": 1.0,
+        "redis_degradation": 0.0,
+        "replica_lag": 1.0,
+        "retry_storm": 0.0,
+        "slow_query": 1.0,
+        "third_party_degradation": 1.0,
+        "traffic_spike": 1.0
+      }
+    },
+    "multi_agent_critic": {
+      "runs": 17,
+      "root_cause_accuracy": 1,
+      "top3_accuracy": 1,
+      "affected_service_accuracy": 1,
+      "false_positive_rate": 0,
+      "avg_duration_ms": 49,
+      "avg_tool_calls": 24.4118,
+      "avg_model_calls": 0,
+      "avg_input_tokens": 0,
+      "avg_output_tokens": 0,
+      "avg_cost_usd": null,
+      "evidence_key_signal_recall": 0.9688,
+      "evidence_citations_valid": 1.0,
+      "avg_confidence": 0.8357,
+      "calibration": {
+        "brier": 0.0335,
+        "ece": 0.1643,
+        "bins": [
+          {
+            "range": [
+              0.0,
+              0.2
+            ],
+            "n": 0,
+            "confidence": null,
+            "accuracy": null
+          },
+          {
+            "range": [
+              0.2,
+              0.4
+            ],
+            "n": 0,
+            "confidence": null,
+            "accuracy": null
+          },
+          {
+            "range": [
+              0.4,
+              0.6
+            ],
+            "n": 0,
+            "confidence": null,
+            "accuracy": null
+          },
+          {
+            "range": [
+              0.6,
+              0.8
+            ],
+            "n": 5,
+            "confidence": 0.735,
+            "accuracy": 1.0
+          },
+          {
+            "range": [
+              0.8,
+              1.0
+            ],
+            "n": 12,
+            "confidence": 0.878,
+            "accuracy": 1.0
+          }
+        ]
+      },
+      "accuracy_by_category": {
+        "bad_config": 1.0,
+        "bad_deployment": 1.0,
+        "cache_stampede": 1.0,
+        "db_deadlock": 1.0,
+        "db_pool_exhaustion": 1.0,
+        "dns_failure": 1.0,
+        "memory_leak": 1.0,
+        "no_fault_found": 1.0,
+        "oom_killed": 1.0,
+        "queue_backlog": 1.0,
+        "rate_limiting": 1.0,
+        "redis_degradation": 1.0,
+        "replica_lag": 1.0,
+        "retry_storm": 1.0,
+        "slow_query": 1.0,
+        "third_party_degradation": 1.0,
+        "traffic_spike": 1.0
+      }
+    }
+  },
+  "runs": [
+    {
+      "scenario_id": "redis-deploy-distractor",
+      "difficulty": "hard",
+      "truth": "redis_degradation",
+      "accepted": [
+        "redis_degradation"
+      ],
+      "truth_services": [
+        "redis-cache"
+      ],
+      "predicted": "db_pool_exhaustion",
+      "predicted_service": "orders-db",
+      "confidence": 0.95,
+      "correct": false,
+      "top3": true,
+      "service_correct": false,
+      "confident_wrong": true,
+      "evidence_key_signal_recall": 0.0,
+      "evidence_cited": 5,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 17,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 4,
+      "ranked": [
+        "db_pool_exhaustion",
+        "redis_degradation",
+        "cache_stampede",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "single_agent",
+      "repeat": 0,
+      "duration_ms": 39
+    },
+    {
+      "scenario_id": "checkout-memory-leak",
+      "difficulty": "medium",
+      "truth": "memory_leak",
+      "accepted": [
+        "memory_leak"
+      ],
+      "truth_services": [
+        "checkout-service"
+      ],
+      "predicted": "memory_leak",
+      "predicted_service": "checkout-service",
+      "confidence": 0.386,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 3,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 17,
+      "tool_errors": 1,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 3,
+      "ranked": [
+        "memory_leak",
+        "bad_deployment",
+        "oom_killed"
+      ],
+      "errors": [],
+      "architecture": "single_agent",
+      "repeat": 0,
+      "duration_ms": 23
+    },
+    {
+      "scenario_id": "orders-history-slow-sql",
+      "difficulty": "medium",
+      "truth": "slow_query",
+      "accepted": [
+        "slow_query"
+      ],
+      "truth_services": [
+        "orders-db",
+        "checkout-service"
+      ],
+      "predicted": "slow_query",
+      "predicted_service": "orders-db",
+      "confidence": 0.95,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 0.5,
+      "evidence_cited": 4,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 17,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 3,
+      "ranked": [
+        "slow_query",
+        "bad_deployment",
+        "network_timeout"
+      ],
+      "errors": [],
+      "architecture": "single_agent",
+      "repeat": 0,
+      "duration_ms": 20
+    },
+    {
+      "scenario_id": "payments-third-party",
+      "difficulty": "medium",
+      "truth": "third_party_degradation",
+      "accepted": [
+        "third_party_degradation"
+      ],
+      "truth_services": [
+        "stripe-api"
+      ],
+      "predicted": "third_party_degradation",
+      "predicted_service": "stripe-api",
+      "confidence": 0.924,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 0.5,
+      "evidence_cited": 5,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 17,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 3,
+      "ranked": [
+        "third_party_degradation",
+        "bad_deployment",
+        "network_timeout"
+      ],
+      "errors": [],
+      "architecture": "single_agent",
+      "repeat": 0,
+      "duration_ms": 126
+    },
+    {
+      "scenario_id": "payments-bad-env",
+      "difficulty": "medium",
+      "truth": "bad_config",
+      "accepted": [
+        "bad_config"
+      ],
+      "truth_services": [
+        "payments-service"
+      ],
+      "predicted": "bad_deployment",
+      "predicted_service": "inventory-service",
+      "confidence": 0.526,
+      "correct": false,
+      "top3": false,
+      "service_correct": false,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 0.0,
+      "evidence_cited": 3,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 17,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 3,
+      "ranked": [
+        "bad_deployment",
+        "network_timeout",
+        "redis_degradation"
+      ],
+      "errors": [],
+      "architecture": "single_agent",
+      "repeat": 0,
+      "duration_ms": 27
+    },
+    {
+      "scenario_id": "checkout-db-pool",
+      "difficulty": "medium",
+      "truth": "db_pool_exhaustion",
+      "accepted": [
+        "db_pool_exhaustion"
+      ],
+      "truth_services": [
+        "orders-db",
+        "analytics-worker"
+      ],
+      "predicted": "db_pool_exhaustion",
+      "predicted_service": "orders-db",
+      "confidence": 0.95,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 6,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 17,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 2,
+      "ranked": [
+        "db_pool_exhaustion",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "single_agent",
+      "repeat": 0,
+      "duration_ms": 23
+    },
+    {
+      "scenario_id": "shipping-rate-limit",
+      "difficulty": "medium",
+      "truth": "rate_limiting",
+      "accepted": [
+        "rate_limiting"
+      ],
+      "truth_services": [
+        "shipping-api",
+        "order-worker"
+      ],
+      "predicted": "rate_limiting",
+      "predicted_service": "shipping-api",
+      "confidence": 0.95,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 4,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 17,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 3,
+      "ranked": [
+        "rate_limiting",
+        "third_party_degradation",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "single_agent",
+      "repeat": 0,
+      "duration_ms": 23
+    },
+    {
+      "scenario_id": "catalog-cache-stampede",
+      "difficulty": "medium",
+      "truth": "cache_stampede",
+      "accepted": [
+        "cache_stampede"
+      ],
+      "truth_services": [
+        "catalog-service",
+        "redis-cache"
+      ],
+      "predicted": "cache_stampede",
+      "predicted_service": "redis-cache",
+      "confidence": 0.95,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 4,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 16,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 5,
+      "ranked": [
+        "cache_stampede",
+        "db_pool_exhaustion",
+        "cpu_saturation",
+        "bad_deployment",
+        "network_timeout"
+      ],
+      "errors": [],
+      "architecture": "single_agent",
+      "repeat": 0,
+      "duration_ms": 22
+    },
+    {
+      "scenario_id": "inventory-retry-storm",
+      "difficulty": "hard",
+      "truth": "retry_storm",
+      "accepted": [
+        "retry_storm"
+      ],
+      "truth_services": [
+        "checkout-service",
+        "inventory-service"
+      ],
+      "predicted": "retry_storm",
+      "predicted_service": "checkout-service",
+      "confidence": 0.95,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 5,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 17,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 2,
+      "ranked": [
+        "retry_storm",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "single_agent",
+      "repeat": 0,
+      "duration_ms": 24
+    },
+    {
+      "scenario_id": "orders-deadlock",
+      "difficulty": "medium",
+      "truth": "db_deadlock",
+      "accepted": [
+        "db_deadlock"
+      ],
+      "truth_services": [
+        "orders-db",
+        "order-worker"
+      ],
+      "predicted": "db_deadlock",
+      "predicted_service": "orders-db",
+      "confidence": 0.95,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 6,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 18,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 3,
+      "ranked": [
+        "db_deadlock",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "single_agent",
+      "repeat": 0,
+      "duration_ms": 28
+    },
+    {
+      "scenario_id": "gateway-traffic-spike",
+      "difficulty": "medium",
+      "truth": "traffic_spike",
+      "accepted": [
+        "traffic_spike"
+      ],
+      "truth_services": [
+        "web-gateway",
+        "checkout-service"
+      ],
+      "predicted": "traffic_spike",
+      "predicted_service": "web-gateway",
+      "confidence": 0.88,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 4,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 17,
+      "tool_errors": 1,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 3,
+      "ranked": [
+        "traffic_spike",
+        "db_pool_exhaustion",
+        "queue_backlog"
+      ],
+      "errors": [],
+      "architecture": "single_agent",
+      "repeat": 0,
+      "duration_ms": 24
+    },
+    {
+      "scenario_id": "payments-dns",
+      "difficulty": "medium",
+      "truth": "dns_failure",
+      "accepted": [
+        "dns_failure"
+      ],
+      "truth_services": [
+        "coredns"
+      ],
+      "predicted": "dns_failure",
+      "predicted_service": "coredns",
+      "confidence": 0.95,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 5,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 15,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 3,
+      "ranked": [
+        "dns_failure",
+        "bad_config",
+        "redis_degradation"
+      ],
+      "errors": [],
+      "architecture": "single_agent",
+      "repeat": 0,
+      "duration_ms": 29
+    },
+    {
+      "scenario_id": "search-replica-lag",
+      "difficulty": "easy",
+      "truth": "replica_lag",
+      "accepted": [
+        "replica_lag"
+      ],
+      "truth_services": [
+        "orders-db-replica"
+      ],
+      "predicted": "replica_lag",
+      "predicted_service": "orders-db-replica",
+      "confidence": 0.924,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 4,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 11,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 2,
+      "ranked": [
+        "replica_lag",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "single_agent",
+      "repeat": 0,
+      "duration_ms": 20
+    },
+    {
+      "scenario_id": "worker-queue-backlog",
+      "difficulty": "easy",
+      "truth": "queue_backlog",
+      "accepted": [
+        "queue_backlog"
+      ],
+      "truth_services": [
+        "order-worker",
+        "order-events"
+      ],
+      "predicted": "queue_backlog",
+      "predicted_service": "order-events",
+      "confidence": 0.95,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 3,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 9,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 2,
+      "ranked": [
+        "queue_backlog",
+        "bad_config"
+      ],
+      "errors": [],
+      "architecture": "single_agent",
+      "repeat": 0,
+      "duration_ms": 17
+    },
+    {
+      "scenario_id": "inventory-oomkilled",
+      "difficulty": "medium",
+      "truth": "oom_killed",
+      "accepted": [
+        "bad_config",
+        "container_crash",
+        "oom_killed"
+      ],
+      "truth_services": [
+        "inventory-service"
+      ],
+      "predicted": "oom_killed",
+      "predicted_service": "inventory-service",
+      "confidence": 0.95,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 4,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 13,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 4,
+      "ranked": [
+        "oom_killed",
+        "dependency_failure",
+        "bad_config",
+        "container_crash"
+      ],
+      "errors": [],
+      "architecture": "single_agent",
+      "repeat": 0,
+      "duration_ms": 23
+    },
+    {
+      "scenario_id": "checkout-bad-deploy",
+      "difficulty": "easy",
+      "truth": "bad_deployment",
+      "accepted": [
+        "bad_deployment"
+      ],
+      "truth_services": [
+        "checkout-service"
+      ],
+      "predicted": "bad_deployment",
+      "predicted_service": "checkout-service",
+      "confidence": 0.95,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 4,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 17,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 1,
+      "ranked": [
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "single_agent",
+      "repeat": 0,
+      "duration_ms": 29
+    },
+    {
+      "scenario_id": "false-alarm-probe",
+      "difficulty": "medium",
+      "truth": "no_fault_found",
+      "accepted": [
+        "no_fault_found"
+      ],
+      "truth_services": [
+        "none"
+      ],
+      "predicted": "no_fault_found",
+      "predicted_service": "none",
+      "confidence": 0.7,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": null,
+      "evidence_cited": 6,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 17,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 1,
+      "ranked": [
+        "no_fault_found",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "single_agent",
+      "repeat": 0,
+      "duration_ms": 26
+    },
+    {
+      "scenario_id": "redis-deploy-distractor",
+      "difficulty": "hard",
+      "truth": "redis_degradation",
+      "accepted": [
+        "redis_degradation"
+      ],
+      "truth_services": [
+        "redis-cache"
+      ],
+      "predicted": "db_pool_exhaustion",
+      "predicted_service": "orders-db",
+      "confidence": 0.95,
+      "correct": false,
+      "top3": true,
+      "service_correct": false,
+      "confident_wrong": true,
+      "evidence_key_signal_recall": 0.0,
+      "evidence_cited": 5,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 27,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 4,
+      "ranked": [
+        "db_pool_exhaustion",
+        "redis_degradation",
+        "cache_stampede",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "multi_agent",
+      "repeat": 0,
+      "duration_ms": 38
+    },
+    {
+      "scenario_id": "checkout-memory-leak",
+      "difficulty": "medium",
+      "truth": "memory_leak",
+      "accepted": [
+        "memory_leak"
+      ],
+      "truth_services": [
+        "checkout-service"
+      ],
+      "predicted": "memory_leak",
+      "predicted_service": "checkout-service",
+      "confidence": 0.383,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 3,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 26,
+      "tool_errors": 1,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 3,
+      "ranked": [
+        "memory_leak",
+        "bad_deployment",
+        "oom_killed"
+      ],
+      "errors": [],
+      "architecture": "multi_agent",
+      "repeat": 0,
+      "duration_ms": 27
+    },
+    {
+      "scenario_id": "orders-history-slow-sql",
+      "difficulty": "medium",
+      "truth": "slow_query",
+      "accepted": [
+        "slow_query"
+      ],
+      "truth_services": [
+        "orders-db",
+        "checkout-service"
+      ],
+      "predicted": "slow_query",
+      "predicted_service": "orders-db",
+      "confidence": 0.95,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 5,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 26,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 3,
+      "ranked": [
+        "slow_query",
+        "bad_deployment",
+        "network_timeout"
+      ],
+      "errors": [],
+      "architecture": "multi_agent",
+      "repeat": 0,
+      "duration_ms": 30
+    },
+    {
+      "scenario_id": "payments-third-party",
+      "difficulty": "medium",
+      "truth": "third_party_degradation",
+      "accepted": [
+        "third_party_degradation"
+      ],
+      "truth_services": [
+        "stripe-api"
+      ],
+      "predicted": "third_party_degradation",
+      "predicted_service": "stripe-api",
+      "confidence": 0.924,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 0.5,
+      "evidence_cited": 5,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 26,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 3,
+      "ranked": [
+        "third_party_degradation",
+        "bad_deployment",
+        "network_timeout"
+      ],
+      "errors": [],
+      "architecture": "multi_agent",
+      "repeat": 0,
+      "duration_ms": 121
+    },
+    {
+      "scenario_id": "payments-bad-env",
+      "difficulty": "medium",
+      "truth": "bad_config",
+      "accepted": [
+        "bad_config"
+      ],
+      "truth_services": [
+        "payments-service"
+      ],
+      "predicted": "bad_config",
+      "predicted_service": "payments-service",
+      "confidence": 0.95,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 0.5,
+      "evidence_cited": 3,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 26,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 4,
+      "ranked": [
+        "bad_config",
+        "bad_deployment",
+        "network_timeout",
+        "redis_degradation"
+      ],
+      "errors": [],
+      "architecture": "multi_agent",
+      "repeat": 0,
+      "duration_ms": 34
+    },
+    {
+      "scenario_id": "checkout-db-pool",
+      "difficulty": "medium",
+      "truth": "db_pool_exhaustion",
+      "accepted": [
+        "db_pool_exhaustion"
+      ],
+      "truth_services": [
+        "orders-db",
+        "analytics-worker"
+      ],
+      "predicted": "db_pool_exhaustion",
+      "predicted_service": "orders-db",
+      "confidence": 0.95,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 6,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 26,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 2,
+      "ranked": [
+        "db_pool_exhaustion",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "multi_agent",
+      "repeat": 0,
+      "duration_ms": 33
+    },
+    {
+      "scenario_id": "shipping-rate-limit",
+      "difficulty": "medium",
+      "truth": "rate_limiting",
+      "accepted": [
+        "rate_limiting"
+      ],
+      "truth_services": [
+        "shipping-api",
+        "order-worker"
+      ],
+      "predicted": "rate_limiting",
+      "predicted_service": "shipping-api",
+      "confidence": 0.95,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 4,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 26,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 3,
+      "ranked": [
+        "rate_limiting",
+        "third_party_degradation",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "multi_agent",
+      "repeat": 0,
+      "duration_ms": 35
+    },
+    {
+      "scenario_id": "catalog-cache-stampede",
+      "difficulty": "medium",
+      "truth": "cache_stampede",
+      "accepted": [
+        "cache_stampede"
+      ],
+      "truth_services": [
+        "catalog-service",
+        "redis-cache"
+      ],
+      "predicted": "cache_stampede",
+      "predicted_service": "redis-cache",
+      "confidence": 0.95,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 4,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 27,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 5,
+      "ranked": [
+        "cache_stampede",
+        "db_pool_exhaustion",
+        "cpu_saturation",
+        "bad_deployment",
+        "network_timeout"
+      ],
+      "errors": [],
+      "architecture": "multi_agent",
+      "repeat": 0,
+      "duration_ms": 38
+    },
+    {
+      "scenario_id": "inventory-retry-storm",
+      "difficulty": "hard",
+      "truth": "retry_storm",
+      "accepted": [
+        "retry_storm"
+      ],
+      "truth_services": [
+        "checkout-service",
+        "inventory-service"
+      ],
+      "predicted": "cpu_saturation",
+      "predicted_service": "inventory-service",
+      "confidence": 0.713,
+      "correct": false,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": true,
+      "evidence_key_signal_recall": 0.0,
+      "evidence_cited": 3,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 26,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 3,
+      "ranked": [
+        "cpu_saturation",
+        "retry_storm",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "multi_agent",
+      "repeat": 0,
+      "duration_ms": 40
+    },
+    {
+      "scenario_id": "orders-deadlock",
+      "difficulty": "medium",
+      "truth": "db_deadlock",
+      "accepted": [
+        "db_deadlock"
+      ],
+      "truth_services": [
+        "orders-db",
+        "order-worker"
+      ],
+      "predicted": "db_deadlock",
+      "predicted_service": "orders-db",
+      "confidence": 0.95,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 6,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 27,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 3,
+      "ranked": [
+        "db_deadlock",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "multi_agent",
+      "repeat": 0,
+      "duration_ms": 43
+    },
+    {
+      "scenario_id": "gateway-traffic-spike",
+      "difficulty": "medium",
+      "truth": "traffic_spike",
+      "accepted": [
+        "traffic_spike"
+      ],
+      "truth_services": [
+        "web-gateway",
+        "checkout-service"
+      ],
+      "predicted": "traffic_spike",
+      "predicted_service": "web-gateway",
+      "confidence": 0.868,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 4,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 28,
+      "tool_errors": 1,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 5,
+      "ranked": [
+        "traffic_spike",
+        "db_pool_exhaustion",
+        "cpu_saturation",
+        "queue_backlog"
+      ],
+      "errors": [],
+      "architecture": "multi_agent",
+      "repeat": 0,
+      "duration_ms": 33
+    },
+    {
+      "scenario_id": "payments-dns",
+      "difficulty": "medium",
+      "truth": "dns_failure",
+      "accepted": [
+        "dns_failure"
+      ],
+      "truth_services": [
+        "coredns"
+      ],
+      "predicted": "dns_failure",
+      "predicted_service": "coredns",
+      "confidence": 0.95,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 5,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 23,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 3,
+      "ranked": [
+        "dns_failure",
+        "bad_config",
+        "redis_degradation"
+      ],
+      "errors": [],
+      "architecture": "multi_agent",
+      "repeat": 0,
+      "duration_ms": 42
+    },
+    {
+      "scenario_id": "search-replica-lag",
+      "difficulty": "easy",
+      "truth": "replica_lag",
+      "accepted": [
+        "replica_lag"
+      ],
+      "truth_services": [
+        "orders-db-replica"
+      ],
+      "predicted": "replica_lag",
+      "predicted_service": "orders-db-replica",
+      "confidence": 0.924,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 4,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 16,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 2,
+      "ranked": [
+        "replica_lag",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "multi_agent",
+      "repeat": 0,
+      "duration_ms": 24
+    },
+    {
+      "scenario_id": "worker-queue-backlog",
+      "difficulty": "easy",
+      "truth": "queue_backlog",
+      "accepted": [
+        "queue_backlog"
+      ],
+      "truth_services": [
+        "order-worker",
+        "order-events"
+      ],
+      "predicted": "queue_backlog",
+      "predicted_service": "order-events",
+      "confidence": 0.95,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 3,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 12,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 2,
+      "ranked": [
+        "queue_backlog",
+        "bad_config"
+      ],
+      "errors": [],
+      "architecture": "multi_agent",
+      "repeat": 0,
+      "duration_ms": 27
+    },
+    {
+      "scenario_id": "inventory-oomkilled",
+      "difficulty": "medium",
+      "truth": "oom_killed",
+      "accepted": [
+        "bad_config",
+        "container_crash",
+        "oom_killed"
+      ],
+      "truth_services": [
+        "inventory-service"
+      ],
+      "predicted": "oom_killed",
+      "predicted_service": "inventory-service",
+      "confidence": 0.95,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 4,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 21,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 4,
+      "ranked": [
+        "oom_killed",
+        "dependency_failure",
+        "bad_config",
+        "container_crash"
+      ],
+      "errors": [],
+      "architecture": "multi_agent",
+      "repeat": 0,
+      "duration_ms": 28
+    },
+    {
+      "scenario_id": "checkout-bad-deploy",
+      "difficulty": "easy",
+      "truth": "bad_deployment",
+      "accepted": [
+        "bad_deployment"
+      ],
+      "truth_services": [
+        "checkout-service"
+      ],
+      "predicted": "bad_deployment",
+      "predicted_service": "checkout-service",
+      "confidence": 0.95,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 4,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 26,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 1,
+      "ranked": [
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "multi_agent",
+      "repeat": 0,
+      "duration_ms": 30
+    },
+    {
+      "scenario_id": "false-alarm-probe",
+      "difficulty": "medium",
+      "truth": "no_fault_found",
+      "accepted": [
+        "no_fault_found"
+      ],
+      "truth_services": [
+        "none"
+      ],
+      "predicted": "no_fault_found",
+      "predicted_service": "none",
+      "confidence": 0.7,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": null,
+      "evidence_cited": 6,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 26,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 0,
+      "hypotheses": 1,
+      "ranked": [
+        "no_fault_found",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "multi_agent",
+      "repeat": 0,
+      "duration_ms": 29
+    },
+    {
+      "scenario_id": "redis-deploy-distractor",
+      "difficulty": "hard",
+      "truth": "redis_degradation",
+      "accepted": [
+        "redis_degradation"
+      ],
+      "truth_services": [
+        "redis-cache"
+      ],
+      "predicted": "redis_degradation",
+      "predicted_service": "redis-cache",
+      "confidence": 0.837,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 8,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 27,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 1,
+      "hypotheses": 4,
+      "ranked": [
+        "redis_degradation",
+        "cache_stampede",
+        "db_pool_exhaustion",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "multi_agent_critic",
+      "repeat": 0,
+      "duration_ms": 40
+    },
+    {
+      "scenario_id": "checkout-memory-leak",
+      "difficulty": "medium",
+      "truth": "memory_leak",
+      "accepted": [
+        "memory_leak"
+      ],
+      "truth_services": [
+        "checkout-service"
+      ],
+      "predicted": "memory_leak",
+      "predicted_service": "checkout-service",
+      "confidence": 0.871,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 4,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 26,
+      "tool_errors": 1,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 1,
+      "hypotheses": 3,
+      "ranked": [
+        "memory_leak",
+        "bad_deployment",
+        "oom_killed"
+      ],
+      "errors": [],
+      "architecture": "multi_agent_critic",
+      "repeat": 0,
+      "duration_ms": 35
+    },
+    {
+      "scenario_id": "orders-history-slow-sql",
+      "difficulty": "medium",
+      "truth": "slow_query",
+      "accepted": [
+        "slow_query"
+      ],
+      "truth_services": [
+        "orders-db",
+        "checkout-service"
+      ],
+      "predicted": "slow_query",
+      "predicted_service": "orders-db",
+      "confidence": 0.842,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 6,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 26,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 1,
+      "hypotheses": 3,
+      "ranked": [
+        "slow_query",
+        "network_timeout",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "multi_agent_critic",
+      "repeat": 0,
+      "duration_ms": 33
+    },
+    {
+      "scenario_id": "payments-third-party",
+      "difficulty": "medium",
+      "truth": "third_party_degradation",
+      "accepted": [
+        "third_party_degradation"
+      ],
+      "truth_services": [
+        "stripe-api"
+      ],
+      "predicted": "third_party_degradation",
+      "predicted_service": "stripe-api",
+      "confidence": 0.779,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 0.5,
+      "evidence_cited": 6,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 26,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 1,
+      "hypotheses": 3,
+      "ranked": [
+        "third_party_degradation",
+        "network_timeout",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "multi_agent_critic",
+      "repeat": 0,
+      "duration_ms": 127
+    },
+    {
+      "scenario_id": "payments-bad-env",
+      "difficulty": "medium",
+      "truth": "bad_config",
+      "accepted": [
+        "bad_config"
+      ],
+      "truth_services": [
+        "payments-service"
+      ],
+      "predicted": "bad_config",
+      "predicted_service": "payments-service",
+      "confidence": 0.798,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 4,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 26,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 1,
+      "hypotheses": 4,
+      "ranked": [
+        "bad_config",
+        "network_timeout",
+        "redis_degradation",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "multi_agent_critic",
+      "repeat": 0,
+      "duration_ms": 34
+    },
+    {
+      "scenario_id": "checkout-db-pool",
+      "difficulty": "medium",
+      "truth": "db_pool_exhaustion",
+      "accepted": [
+        "db_pool_exhaustion"
+      ],
+      "truth_services": [
+        "orders-db",
+        "analytics-worker"
+      ],
+      "predicted": "db_pool_exhaustion",
+      "predicted_service": "orders-db",
+      "confidence": 0.873,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 6,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 26,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 1,
+      "hypotheses": 2,
+      "ranked": [
+        "db_pool_exhaustion",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "multi_agent_critic",
+      "repeat": 0,
+      "duration_ms": 242
+    },
+    {
+      "scenario_id": "shipping-rate-limit",
+      "difficulty": "medium",
+      "truth": "rate_limiting",
+      "accepted": [
+        "rate_limiting"
+      ],
+      "truth_services": [
+        "shipping-api",
+        "order-worker"
+      ],
+      "predicted": "rate_limiting",
+      "predicted_service": "shipping-api",
+      "confidence": 0.784,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 4,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 26,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 1,
+      "hypotheses": 3,
+      "ranked": [
+        "rate_limiting",
+        "bad_deployment",
+        "third_party_degradation"
+      ],
+      "errors": [],
+      "architecture": "multi_agent_critic",
+      "repeat": 0,
+      "duration_ms": 30
+    },
+    {
+      "scenario_id": "catalog-cache-stampede",
+      "difficulty": "medium",
+      "truth": "cache_stampede",
+      "accepted": [
+        "cache_stampede"
+      ],
+      "truth_services": [
+        "catalog-service",
+        "redis-cache"
+      ],
+      "predicted": "cache_stampede",
+      "predicted_service": "redis-cache",
+      "confidence": 0.892,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 7,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 27,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 1,
+      "hypotheses": 5,
+      "ranked": [
+        "cache_stampede",
+        "db_pool_exhaustion",
+        "cpu_saturation",
+        "network_timeout",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "multi_agent_critic",
+      "repeat": 0,
+      "duration_ms": 33
+    },
+    {
+      "scenario_id": "inventory-retry-storm",
+      "difficulty": "hard",
+      "truth": "retry_storm",
+      "accepted": [
+        "retry_storm"
+      ],
+      "truth_services": [
+        "checkout-service",
+        "inventory-service"
+      ],
+      "predicted": "retry_storm",
+      "predicted_service": "checkout-service",
+      "confidence": 0.885,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 6,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 26,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 1,
+      "hypotheses": 3,
+      "ranked": [
+        "retry_storm",
+        "cpu_saturation",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "multi_agent_critic",
+      "repeat": 0,
+      "duration_ms": 39
+    },
+    {
+      "scenario_id": "orders-deadlock",
+      "difficulty": "medium",
+      "truth": "db_deadlock",
+      "accepted": [
+        "db_deadlock"
+      ],
+      "truth_services": [
+        "orders-db",
+        "order-worker"
+      ],
+      "predicted": "db_deadlock",
+      "predicted_service": "orders-db",
+      "confidence": 0.897,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 6,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 27,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 1,
+      "hypotheses": 3,
+      "ranked": [
+        "db_deadlock",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "multi_agent_critic",
+      "repeat": 0,
+      "duration_ms": 32
+    },
+    {
+      "scenario_id": "gateway-traffic-spike",
+      "difficulty": "medium",
+      "truth": "traffic_spike",
+      "accepted": [
+        "traffic_spike"
+      ],
+      "truth_services": [
+        "web-gateway",
+        "checkout-service"
+      ],
+      "predicted": "traffic_spike",
+      "predicted_service": "web-gateway",
+      "confidence": 0.834,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 7,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 28,
+      "tool_errors": 1,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 1,
+      "hypotheses": 5,
+      "ranked": [
+        "traffic_spike",
+        "db_pool_exhaustion",
+        "cpu_saturation",
+        "queue_backlog"
+      ],
+      "errors": [],
+      "architecture": "multi_agent_critic",
+      "repeat": 0,
+      "duration_ms": 32
+    },
+    {
+      "scenario_id": "payments-dns",
+      "difficulty": "medium",
+      "truth": "dns_failure",
+      "accepted": [
+        "dns_failure"
+      ],
+      "truth_services": [
+        "coredns"
+      ],
+      "predicted": "dns_failure",
+      "predicted_service": "coredns",
+      "confidence": 0.883,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 5,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 23,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 1,
+      "hypotheses": 3,
+      "ranked": [
+        "dns_failure",
+        "bad_config",
+        "redis_degradation"
+      ],
+      "errors": [],
+      "architecture": "multi_agent_critic",
+      "repeat": 0,
+      "duration_ms": 27
+    },
+    {
+      "scenario_id": "search-replica-lag",
+      "difficulty": "easy",
+      "truth": "replica_lag",
+      "accepted": [
+        "replica_lag"
+      ],
+      "truth_services": [
+        "orders-db-replica"
+      ],
+      "predicted": "replica_lag",
+      "predicted_service": "orders-db-replica",
+      "confidence": 0.938,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 4,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 16,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 1,
+      "hypotheses": 2,
+      "ranked": [
+        "replica_lag",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "multi_agent_critic",
+      "repeat": 0,
+      "duration_ms": 21
+    },
+    {
+      "scenario_id": "worker-queue-backlog",
+      "difficulty": "easy",
+      "truth": "queue_backlog",
+      "accepted": [
+        "queue_backlog"
+      ],
+      "truth_services": [
+        "order-worker",
+        "order-events"
+      ],
+      "predicted": "queue_backlog",
+      "predicted_service": "order-events",
+      "confidence": 0.839,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 3,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 12,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 1,
+      "hypotheses": 2,
+      "ranked": [
+        "queue_backlog",
+        "bad_config"
+      ],
+      "errors": [],
+      "architecture": "multi_agent_critic",
+      "repeat": 0,
+      "duration_ms": 21
+    },
+    {
+      "scenario_id": "inventory-oomkilled",
+      "difficulty": "medium",
+      "truth": "oom_killed",
+      "accepted": [
+        "bad_config",
+        "container_crash",
+        "oom_killed"
+      ],
+      "truth_services": [
+        "inventory-service"
+      ],
+      "predicted": "bad_config",
+      "predicted_service": "inventory-service",
+      "confidence": 0.614,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 5,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 21,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 1,
+      "hypotheses": 4,
+      "ranked": [
+        "bad_config",
+        "oom_killed",
+        "dependency_failure",
+        "container_crash"
+      ],
+      "errors": [],
+      "architecture": "multi_agent_critic",
+      "repeat": 0,
+      "duration_ms": 30
+    },
+    {
+      "scenario_id": "checkout-bad-deploy",
+      "difficulty": "easy",
+      "truth": "bad_deployment",
+      "accepted": [
+        "bad_deployment"
+      ],
+      "truth_services": [
+        "checkout-service"
+      ],
+      "predicted": "bad_deployment",
+      "predicted_service": "checkout-service",
+      "confidence": 0.941,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": 1.0,
+      "evidence_cited": 4,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 26,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 1,
+      "hypotheses": 1,
+      "ranked": [
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "multi_agent_critic",
+      "repeat": 0,
+      "duration_ms": 32
+    },
+    {
+      "scenario_id": "false-alarm-probe",
+      "difficulty": "medium",
+      "truth": "no_fault_found",
+      "accepted": [
+        "no_fault_found"
+      ],
+      "truth_services": [
+        "none"
+      ],
+      "predicted": "no_fault_found",
+      "predicted_service": "none",
+      "confidence": 0.7,
+      "correct": true,
+      "top3": true,
+      "service_correct": true,
+      "confident_wrong": false,
+      "evidence_key_signal_recall": null,
+      "evidence_cited": 6,
+      "evidence_citations_valid": 1.0,
+      "tool_calls": 26,
+      "tool_errors": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "critic_rounds": 1,
+      "hypotheses": 1,
+      "ranked": [
+        "no_fault_found",
+        "bad_deployment"
+      ],
+      "errors": [],
+      "architecture": "multi_agent_critic",
+      "repeat": 0,
+      "duration_ms": 25
+    }
+  ]
+}
