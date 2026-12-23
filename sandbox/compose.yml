@@ -1,0 +1,23 @@
+# Isolated, disposable development sandbox. No user data or host DB is needed.
+name: incident-commander-lab
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: lab-only
+      POSTGRES_DB: checkout
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d checkout"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+  checkout:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://lab:lab-only@postgres:5432/checkout
+    ports:
+      - "127.0.0.1:8081:8081"
+    depends_on:
+      postgres:
+        condition: service_healthy

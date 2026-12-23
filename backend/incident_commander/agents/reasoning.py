@@ -108,6 +108,13 @@ def generate_hypotheses(evidence: Iterable[Evidence], entry_service: str) -> lis
                      hr.timestamp, [hr, *keyspace, *rebuild[:1]], 0.45 + (0.25 if keyspace else 0) + (0.15 if rebuild else 0), hr.end_timestamp))
 
     # --- database
+    unavailable = idx.anomaly("orders-db", "db.available")
+    if unavailable and unavailable.metadata.get("peak", 1) == 0:
+        callers = idx.logs("connection_refused", "checkout-service", include_background=True)
+        hs.append(_h(C.DEPENDENCY_FAILURE, "orders-db",
+                     "Database reachability probe failed; checkout depends on orders-db.",
+                     unavailable.timestamp, [unavailable, *callers[:2]], 0.65 + (0.15 if callers else 0),
+                     unavailable.end_timestamp))
     pool = idx.anomaly("orders-db", "db.pool_utilization")
     clients = idx.find(signal="db.clients")
     pool_logs = idx.logs("pool")
@@ -573,3 +580,4 @@ def _explained_closure(root: Hypothesis, hs: list[Hypothesis]) -> list[Hypothesi
                 out.append(h)
                 changed = True
     return sorted(out, key=lambda h: h.trigger_time or datetime.max.replace(tzinfo=root.trigger_time.tzinfo if root.trigger_time else None))
+

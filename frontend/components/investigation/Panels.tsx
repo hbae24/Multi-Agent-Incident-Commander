@@ -258,7 +258,7 @@ export function RootCauseReport({ snap, onPickEvidence }: { snap: Snapshot; onPi
           </div>
         )}
         <div className="rounded-lg border border-rule p-3 text-sm text-ink-2">
-          Every action in this environment is simulated. Nothing outside the sandbox is changed.
+          Every remediation action is simulated, even when the evidence is captured from a real system. No infrastructure is changed.
         </div>
       </aside>
       <Dialog open={artifact !== null} onOpenChange={(o) => !o && setArtifact(null)} title="Generated artifact" description="Simulated pull request or issue body" wide>
@@ -374,7 +374,7 @@ export function ApprovalDialog({ open, onOpenChange, actions, onSubmit }: {
   };
   return (
     <Dialog open={open} onOpenChange={onOpenChange} wide title="Review proposed actions"
-      description="The investigation is paused. Nothing changes until you decide. Approved actions run against the simulated environment.">
+      description="The investigation is paused. Nothing changes until you decide. Approved actions are simulated; they do not change infrastructure.">
       <ul className="flex flex-col gap-2">
         {actions.map((a) => (
           <li key={a.id} className="rounded-lg border border-rule p-3">
@@ -420,3 +420,4 @@ export function ApprovalDialog({ open, onOpenChange, actions, onSubmit }: {
     </Dialog>
   );
 }
+

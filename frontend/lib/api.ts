@@ -10,6 +10,11 @@ export interface Scenario {
   id: string; title: string; prompt: string; entry_service: string; severity: string; difficulty: string; reported_at: string;
 }
 
+export interface Environment {
+  id: string; name: string; created_at: string; updated_at: string; capture_id: string | null;
+  capture: { uploaded_at: string; window_start: string; reported_at: string; metric_count: number; log_count: number } | null;
+}
+
 export interface Evidence {
   id: string; timestamp: string; end_timestamp: string | null; source: string; service: string; type: string;
   content: string; metadata: Record<string, any>; tool_call_id: string; collected_by: string; signal: string;
@@ -68,6 +73,7 @@ export interface InvestigationMeta {
 
 export interface Snapshot {
   meta: InvestigationMeta;
+  source?: "capture" | "simulated";
   incident?: { title: string; description: string; reported_at: string; severity: string };
   plan?: Plan; evidence?: Evidence[]; reports?: Record<string, SpecialistReport>;
   symptom?: { onset: string; service: string; signal: string; evidence_ids: string[]; description: string } | null;
@@ -131,12 +137,17 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
 export const api = {
   health: () => req<{ status: string; reasoner: string; model: string | null; langsmith: boolean; demo_delay_ms: number }>("/api/health"),
   scenarios: () => req<Scenario[]>("/api/scenarios"),
+  environments: () => req<Environment[]>("/api/environments"),
+  createEnvironment: (name: string) => req<Environment>("/api/environments", { method: "POST", body: JSON.stringify({ name }) }),
+  renameEnvironment: (id: string, name: string) => req<Environment>(`/api/environments/${id}`, { method: "PATCH", body: JSON.stringify({ name }) }),
+  deleteEnvironment: (id: string) => req<void>(`/api/environments/${id}`, { method: "DELETE" }),
+  uploadCapture: (id: string, capture: unknown) => req<Environment>(`/api/environments/${id}/capture`, { method: "POST", body: JSON.stringify(capture) }),
   graph: (a: Architecture) => req<GraphShape>(`/api/graph?architecture=${a}`),
   tools: () => req<{ tools: { name: string; description: string; group: string }[]; toolsets: Record<string, string[]> }>("/api/tools"),
   taxonomy: () => req<{ category: string; label: string }[]>("/api/taxonomy"),
   investigations: () => req<InvestigationMeta[]>("/api/investigations"),
   investigation: (id: string) => req<Snapshot>(`/api/investigations/${id}`),
-  start: (body: { scenario_id: string; architecture: Architecture; description?: string; title?: string }) =>
+  start: (body: ({ scenario_id: string; environment_id?: never } | { environment_id: string; scenario_id?: never }) & { architecture: Architecture; description?: string; title?: string }) =>
     req<{ id: string }>("/api/investigations", { method: "POST", body: JSON.stringify(body) }),
   approve: (id: string, body: { decisions: { action_id: string; decision: "approve" | "reject" }[]; approver: string; comment?: string }) =>
     req<{ status: string }>(`/api/investigations/${id}/approval`, { method: "POST", body: JSON.stringify(body) }),
@@ -148,3 +159,4 @@ export const api = {
   streamUrl: (id: string, after = 0) => `${API_URL}/api/investigations/${id}/stream?after=${after}`,
   reportUrl: (id: string) => `${API_URL}/api/investigations/${id}/report.md`,
 };
+

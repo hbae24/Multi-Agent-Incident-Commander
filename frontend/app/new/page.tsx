@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { PageHeader } from "@/components/Shell";
 import { Badge, Button, ErrorBox, Panel } from "@/components/ui";
-import { api, type Architecture, type Scenario } from "@/lib/api";
+import { api, type Architecture, type Scenario, type Environment } from "@/lib/api";
 import { ARCH_LABEL, cn, hm } from "@/lib/format";
 
 const ARCH_HELP: Record<Architecture, string> = {
@@ -16,6 +17,10 @@ const ARCH_HELP: Record<Architecture, string> = {
 export default function NewInvestigation() {
   const router = useRouter();
   const [scenarios, setScenarios] = useState<Scenario[] | null>(null);
+  const [envs, setEnvs] = useState<Environment[] | null>(null);
+  const [mode, setMode] = useState<"simulated" | "capture">("simulated");
+  const [envId, setEnvId] = useState("");
+  const [envError, setEnvError] = useState<string | null>(null);
   const [selected, setSelected] = useState<string>("");
   const [description, setDescription] = useState("");
   const [arch, setArch] = useState<Architecture>("multi_agent_critic");
@@ -23,23 +28,37 @@ export default function NewInvestigation() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
+    const target = new URLSearchParams(window.location.search).get("environment");
+    if (target) { setMode("capture"); setEnvId(target); }
+    api.environments().then((e) => {
+      setEnvs(e);
+      if (!target) setEnvId(e.find((env) => env.capture)?.id ?? "");
+    }).catch((e) => setEnvError(e.message));
     api.scenarios().then((s) => {
       setScenarios(s);
       setSelected(s[0]?.id ?? "");
-      setDescription(s[0]?.prompt ?? "");
+      if (!target) setDescription(s[0]?.prompt ?? "");
     }).catch((e) => setError(e.message));
   }, []);
 
   const scenario = useMemo(() => scenarios?.find((s) => s.id === selected), [scenarios, selected]);
 
+  const environment = envs?.find((e) => e.id === envId);
+  const changeMode = (next: "simulated" | "capture") => {
+    setMode(next);
+    setDescription(next === "simulated" ? scenario?.prompt ?? "" : "");
+    setError(null);
+  };
   const choose = (s: Scenario) => { setSelected(s.id); setDescription(s.prompt); };
 
   const start = async () => {
-    if (!scenario) return;
+    if (mode === "simulated" ? !scenario : !environment?.capture || !description.trim()) return;
     setBusy(true);
     setError(null);
     try {
-      const { id } = await api.start({ scenario_id: scenario.id, architecture: arch, description: description.trim() || scenario.prompt });
+      const { id } = await api.start(mode === "simulated"
+        ? { scenario_id: scenario!.id, architecture: arch, description: description.trim() || scenario!.prompt }
+        : { environment_id: environment!.id, architecture: arch, description: description.trim() });
       router.push(`/investigations/${id}`);
     } catch (e: any) {
       setError(e.message);
@@ -50,10 +69,15 @@ export default function NewInvestigation() {
   return (
     <>
       <PageHeader title="New investigation"
-        subtitle="Choose a simulated production environment, describe the symptom the way an on-call engineer would, and start. The agents are never told the answer." />
+        subtitle="Choose a simulated scenario or recorded sandbox environment and describe the observed symptom." />
       {error && <div className="mb-4"><ErrorBox error={error} /></div>}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px]">
         <Panel title="Environment" bodyClass="p-0">
+          <div className="flex flex-wrap gap-2 border-b border-rule p-3">
+            <Button variant={mode === "simulated" ? "primary" : "secondary"} onClick={() => changeMode("simulated")}>Simulated scenarios</Button>
+            <Button variant={mode === "capture" ? "primary" : "secondary"} onClick={() => changeMode("capture")}>Captured telemetry</Button>
+          </div>
+          {mode === "simulated" ? <>
           {!scenarios && !error && <p className="p-4 text-sm text-muted">Loading environments…</p>}
           <ul className="divide-y divide-rule" role="listbox" aria-label="Simulated environments">
             {scenarios?.map((s) => (
@@ -73,6 +97,23 @@ export default function NewInvestigation() {
               </li>
             ))}
           </ul>
+          </> : <div className="p-4">
+            {envError && <ErrorBox error={envError} />}
+            {!envs && !envError && <p className="text-sm text-muted">Loading saved environments…</p>}
+            {envs?.length === 0 && <p className="text-sm text-muted">No environments registered.</p>}
+            <fieldset className="space-y-2">
+              <legend className="mb-2 text-sm font-medium">Select an environment</legend>
+              {envs?.map((e) => <label key={e.id} className={cn("flex gap-3 rounded-md border p-3", envId === e.id ? "border-signal bg-signal-soft/50" : "border-rule", !e.capture && "opacity-60")}>
+                <input type="radio" name="environment" value={e.id} checked={envId === e.id} disabled={!e.capture}
+                  onChange={() => setEnvId(e.id)} className="mt-1 accent-[#2f6feb]" />
+                <span className="min-w-0"><span className="block break-words font-medium">{e.name}</span>
+                  <span className="block text-xs text-muted">{e.capture ? `${e.capture.metric_count} metric series · ${e.capture.log_count} log records` : "Awaiting capture"}</span>
+                </span>
+              </label>)}
+            </fieldset>
+            <Link href="/environments" className="mt-4 inline-block text-sm font-medium text-signal hover:underline">Manage environments</Link>
+            <p className="mt-3 text-xs text-muted">The latest validated capture is queried read-only. No benchmark answer key is attached; remediation remains simulated.</p>
+          </div>}
         </Panel>
 
         <div className="flex flex-col gap-6 lg:sticky lg:top-6 lg:self-start">
@@ -80,8 +121,9 @@ export default function NewInvestigation() {
             <label htmlFor="desc" className="text-sm font-medium">What are users experiencing?</label>
             <textarea id="desc" value={description} onChange={(e) => setDescription(e.target.value)} rows={4} maxLength={2000}
               className="mt-1.5 w-full rounded-md border border-rule-strong bg-panel p-2.5 text-sm focus:border-signal focus:outline-none" />
-            {scenario && <p className="mt-1.5 text-xs text-muted">Reported at {hm(scenario.reported_at)} UTC. The planner reads this text to choose where to look.</p>}
+            {mode === "simulated" && scenario && <p className="mt-1.5 text-xs text-muted">Reported at {hm(scenario.reported_at)} UTC. The planner reads this text to choose where to look.</p>}
 
+            {mode === "capture" && environment?.capture && <p className="mt-1.5 text-xs text-muted">Captured through {new Date(environment.capture.reported_at).toLocaleString()}.</p>}
             <fieldset className="mt-5">
               <legend className="text-sm font-medium">Architecture</legend>
               <div className="mt-2 flex flex-col gap-2">
@@ -96,7 +138,7 @@ export default function NewInvestigation() {
                 ))}
               </div>
             </fieldset>
-            <Button size="lg" className="mt-5 w-full" onClick={start} disabled={!scenario || busy}>
+            <Button size="lg" className="mt-5 w-full" onClick={start} disabled={busy || (mode === "simulated" ? !scenario : !environment?.capture || !description.trim())}>
               {busy ? "Starting…" : "Start investigation"}
             </Button>
           </Panel>
@@ -105,3 +147,4 @@ export default function NewInvestigation() {
     </>
   );
 }
+

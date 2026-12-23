@@ -113,7 +113,10 @@ def planner(state, ctx: InvestigationContext):
     r = _reasoner(ctx, calls)
     errors = []
     plan = None
-    if r:
+    from ..providers.capture import TelemetryCapture
+    if isinstance(ctx.scenario, TelemetryCapture):
+        plan = heuristic.plan_capture(inc, ctx.scenario)
+    elif r:
         try:
             plan = r.plan(inc)
         except Exception as e:
@@ -133,7 +136,9 @@ def _specialist(agent: str):
             inc = Incident.model_validate(state["incident"])
             r = _reasoner(ctx, calls)
             try:
-                plan = r.plan(inc) if r else None
+                from ..providers.capture import TelemetryCapture
+                plan = (heuristic.plan_capture(inc, ctx.scenario) if isinstance(ctx.scenario, TelemetryCapture)
+                        else r.plan(inc) if r else None)
             except Exception as e:
                 errors.append(f"generalist planning LLM failed: {e}")
             plan = plan or heuristic.plan_heuristic(inc)
@@ -378,3 +383,4 @@ def graph_shape(architecture: Architecture | str, include_approval: bool = True)
     edges = [{"source": e.source, "target": e.target, "conditional": e.conditional} for e in dg.edges
              if e.source not in ("__start__",) and e.target not in ("__end__",)]
     return {"architecture": Architecture(architecture).value, "nodes": nodes, "edges": edges}
+

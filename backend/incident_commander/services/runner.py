@@ -17,12 +17,13 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.types import Command
 
 from ..config import AppConfig
-from ..domain.models import Architecture
+from ..domain.models import Architecture, Incident
+from ..providers.capture import TelemetryCapture
 from ..graph.build import build_graph
 from ..graph.state import EventSink, InvestigationContext, Settings
 from ..llm.client import ChatClient, build_client_from_env
 from ..scenarios.catalog import get_scenario
-from .factory import incident_from_scenario, make_context
+from .factory import incident_from_scenario, make_context, make_capture_context
 from .store import Store
 
 ACTIVE = {"queued", "investigating", "executing", "resuming"}
@@ -66,7 +67,14 @@ class InvestigationManager:
     def _ctx(self, inv_id: str, scenario_id: str) -> InvestigationContext:
         with self._lock:
             if inv_id not in self.contexts:
-                self.contexts[inv_id] = make_context(inv_id, get_scenario(scenario_id), self._settings(), self.sink, self.client)
+                if scenario_id.startswith("capture-"):
+                    raw = self.store.get_capture(scenario_id)
+                    if raw is None:
+                        raise KeyError("investigation capture missing")
+                    self.contexts[inv_id] = make_capture_context(inv_id, TelemetryCapture.model_validate_json(raw),
+                                                               self._settings(), self.sink, self.client)
+                else:
+                    self.contexts[inv_id] = make_context(inv_id, get_scenario(scenario_id), self._settings(), self.sink, self.client)
             return self.contexts[inv_id]
 
     # ------------------------------------------------------------------ public API
@@ -81,6 +89,23 @@ class InvestigationManager:
                                                         "reasoner": self.reasoner})
         payload = {"incident": inc.model_dump(mode="json"), "architecture": arch.value, "reasoner": self.reasoner}
         self._spawn(inv_id, scenario.id, arch, payload, "investigating")
+        return inv_id
+
+    def start_capture(self, environment: dict, architecture: str, description: str, title: str | None = None) -> str:
+        capture_id = environment["capture_id"]
+        raw = self.store.get_capture(capture_id) if capture_id else None
+        if raw is None:
+            raise ValueError("upload a telemetry capture before starting an investigation")
+        capture = TelemetryCapture.model_validate_json(raw)
+        arch = Architecture(architecture)
+        inv_id = f"inv-{datetime.now(timezone.utc):%m%d%H%M%S}-{uuid.uuid4().hex[:4]}"
+        inc = Incident(id=inv_id, title=title or environment["name"], description=description,
+                       reported_at=capture.reported_at, scenario_id=capture_id)
+        self.store.create_investigation(id=inv_id, scenario_id=capture_id, architecture=arch.value,
+                                        reasoner=self.reasoner, title=inc.title, description=inc.description, status="queued")
+        payload = {"incident": inc.model_dump(mode="json"), "architecture": arch.value, "reasoner": self.reasoner}
+        self.sink.emit(inv_id, "investigation_created", payload)
+        self._spawn(inv_id, capture_id, arch, payload, "investigating")
         return inv_id
 
     def approve(self, inv_id: str, decision: dict) -> None:
@@ -112,9 +137,9 @@ class InvestigationManager:
 
     def _run(self, inv_id: str, scenario_id: str, arch: Architecture, payload: Any) -> None:
         graph = self.graphs[arch]
-        ctx = self._ctx(inv_id, scenario_id)
         cfg = self.config_for(inv_id)
         try:
+            ctx = self._ctx(inv_id, scenario_id)
             for _ in graph.stream(payload, cfg, context=ctx, stream_mode="updates"):
                 pass
             snap = graph.get_state(cfg)
@@ -135,3 +160,4 @@ class InvestigationManager:
         t = self.threads.get(inv_id)
         if t:
             t.join(timeout)
+

@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, FlaskConical, History, Network, Plus } from "lucide-react";
+import { Activity, FlaskConical, History, Network, Plus, Server } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -9,6 +9,7 @@ import { cn } from "@/lib/format";
 
 const NAV = [
   { href: "/new", label: "New investigation", icon: Plus },
+  { href: "/environments", label: "Environments", icon: Server },
   { href: "/", label: "Investigations", icon: History },
   { href: "/evals", label: "Benchmark", icon: FlaskConical },
   { href: "/architecture", label: "How it works", icon: Network },
@@ -80,3 +81,4 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
     </div>
   );
 }
+
